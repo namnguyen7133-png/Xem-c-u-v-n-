@@ -3,96 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Công Cụ Tra Cứu Ngày Vận Hạn</title>
-    
+    <title>Trang Chủ - Bộ Công Cụ</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <style>
-        /* CSS TỐI ƯU CHO ĐIỆN THOẠI */
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        html, body { width: 100%; height: 100%; overflow-x: hidden; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; line-height: 1.5; color: #333; background: #f0f2f5; padding: 10px; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; padding: 15px; color: #333; }
         
-        .container { width: 100%; max-width: 100%; margin: 0 auto; background: white; border-radius: 10px; overflow: hidden; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        
-        /* Menu Điều Hướng Mới */
-        .nav-menu { margin-bottom: 20px; padding: 15px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; }
-        .nav-menu h3 { margin-bottom: 10px; color: #0d47a1; font-size: 1rem; }
-        .nav-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-        .nav-list li a { text-decoration: none; padding: 8px 12px; background: #e3f2fd; border-radius: 6px; color: #1e88e5; font-size: 0.85rem; font-weight: 500; display: block; }
-        .nav-list li a:hover { background: #1e88e5; color: white; }
+        header { text-align: center; padding: 25px 15px; background: linear-gradient(135deg, #1e88e5, #0d47a1); color: white; border-radius: 10px; margin-bottom: 20px; }
+        header h1 { font-size: 1.5rem; margin-bottom: 5px; }
+        header p { font-size: 0.9rem; opacity: 0.9; }
 
-        /* Header */
-        header { text-align: center; margin: -15px -15px 20px -15px; padding: 20px 15px; background: linear-gradient(135deg, #1e88e5, #0d47a1); color: white; }
-        header h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 8px; }
-        
-        /* Các phần còn lại giữ nguyên như mã cũ của bạn */
-        .form-section { background: white; border-radius: 8px; padding: 15px; margin-bottom: 20px; border: 1px solid #e0e0e0; }
-        .section-title { font-size: 1.2rem; color: #0d47a1; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #1e88e5; display: flex; align-items: center; gap: 10px; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 15px; }
-        .form-group { margin-bottom: 10px; }
-        .form-group label { display: block; font-size: 0.9rem; font-weight: 600; color: #444; margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
-        .form-control { width: 100%; padding: 10px 12px; font-size: 1rem; border: 1px solid #ddd; border-radius: 6px; background: #fafafa; }
-        .btn-copy { background: #1e88e5; color: white; border: none; border-radius: 6px; padding: 10px 12px; cursor: pointer; }
-        .btn { padding: 12px 16px; font-size: 1rem; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin: 5px; }
-        .btn-primary { background: #1e88e5; color: white; }
-        .btn-success { background: #4caf50; color: white; }
-        .btn-warning { background: #ff9800; color: white; }
-        .btn-danger { background: #f44336; color: white; }
-        .table-responsive { width: 100%; overflow-x: auto; margin: 15px 0; border: 1px solid #e0e0e0; border-radius: 6px; }
-        .data-table { width: 100%; min-width: 1000px; border-collapse: collapse; font-size: 0.85rem; }
-        .data-table thead { background: #0d47a1; color: white; }
-        .data-table th, .data-table td { padding: 12px 8px; border-bottom: 1px solid #eee; text-align: left; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            color: #0d47a1;
+            background: white;
+            border-radius: 12px;
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+            border: 1px solid #e0e0e0;
+        }
+        .card:hover, .card:active { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(30,136,229,0.3); border-color: #1e88e5; }
+        .card i { font-size: 2rem; color: #1e88e5; margin-bottom: 10px; display: block; }
+        .card span { font-weight: 600; font-size: 0.95rem; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="nav-menu">
-            <h3>Danh mục ứng dụng:</h3>
-            <ul class="nav-list">
-                <li><a href="Dashboard.html">Dashboard</a></li>
-                <li><a href="Dieu_Khien_AI.html">Điều khiển AI</a></li>
-                <li><a href="Phan_Loai_AI.html">Phân loại AI</a></li>
-                <li><a href="SO_TAY_PHIM_TAT.html">Sổ tay phím tắt</a></li>
-                <li><a href="convertData.html">Convert Data</a></li>
-                <li><a href="tu_lanh.html">Tủ lạnh</a></li>
-            </ul>
-        </div>
 
-        <!-- Đã xóa 1 header bị lặp -->
-        <header>
-            <h1><i class="fas fa-calendar-alt"></i> Công Cụ Tính Ngày Vận Hạn</h1>
-        </header>
+    <header>
+        <h1><i class="fas fa-toolbox"></i> Bộ Công Cụ Của Tôi</h1>
+        <p>Chọn ứng dụng bên dưới để bắt đầu</p>
+    </header>
 
-        <div class="form-section">
-            <h2 class="section-title"><i class="fas fa-edit"></i> Nhập dữ liệu vận hạn</h2>
-            <div class="form-grid">
-                <div class="form-group">
-                    <label>Ngày tháng</label>
-                    <input type="text" class="form-control" placeholder="Nhập ngày...">
-                </div>
-            </div>
-            <button class="btn btn-primary"><i class="fas fa-plus"></i> Thêm dữ liệu</button>
-        </div>
+    <div class="grid">
+        <a href="Dashboard.html" class="card">
+            <i class="fas fa-chart-line"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="Dieu_Khien_AI.html" class="card">
+            <i class="fas fa-robot"></i>
+            <span>Điều khiển AI</span>
+        </a>
+        <a href="Phan_Loai_AI.html" class="card">
+            <i class="fas fa-layer-group"></i>
+            <span>Phân loại AI</span>
+        </a>
+        <a href="SO_TAY_PHIM_TAT.html" class="card">
+            <i class="fas fa-keyboard"></i>
+            <span>Sổ tay phím tắt</span>
+        </a>
+        <a href="convertData.html" class="card">
+            <i class="fas fa-exchange-alt"></i>
+            <span>Convert Data</span>
+        </a>
+        <a href="tu_lanh.html" class="card">
+            <i class="fas fa-snowflake"></i>
+            <span>Tủ lạnh</span>
+        </a>
+    </div>
 
-        <!-- PHẦN BẢNG DỮ LIỆU BỊ THIẾU -->
-        <div class="table-responsive">
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Ngày</th>
-                        <th>Vận hạn</th>
-                        <th>Hành động</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td colspan="3" style="text-align:center;">Chưa có dữ liệu</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-    </div> <!-- Đóng container -->
 </body>
 </html>
