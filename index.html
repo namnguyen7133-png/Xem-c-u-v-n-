@@ -1,36 +1,166 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trang Chủ - Bộ Công Cụ</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f0f2f5;padding:15px;color:#333}
-header{text-align:center;padding:25px 15px;background:linear-gradient(135deg,#1e88e5,#0d47a1);color:#fff;border-radius:10px;margin-bottom:20px}
-header h1{font-size:1.5rem;margin-bottom:5px}
-header p{font-size:.9rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.card{display:block;text-decoration:none;color:#0d47a1;background:#fff;border-radius:12px;padding:20px 15px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08);border:1px solid #e0e0e0}
-.card:hover{transform:translateY(-3px);box-shadow:0 5px 15px rgba(30,136,229,.3);border-color:#1e88e5}
-.card i{font-size:2rem;color:#1e88e5;margin-bottom:10px;display:block}
-.card span{font-weight:600;font-size:.95rem}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang Chủ - Bộ Công Cụ</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f9;
+      color: #333;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background: linear-gradient(135deg, #1e88e5, #0d47a1);
+      color: #ffffff;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(13, 71, 161, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #1e293b;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e2e8f0;
+      transition: all 0.25s ease;
+    }
+
+    .card i {
+      font-size: 2.2rem;
+      color: #1e88e5;
+      margin-bottom: 12px;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .card span {
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(30, 136, 229, 0.15);
+      border-color: #90caf9;
+      background: #fafafa;
+    }
+
+    .card:hover i {
+      transform: scale(1.1);
+      color: #0d47a1;
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 12px;
+      }
+      
+      .card {
+        padding: 18px 12px;
+      }
+      
+      .card i {
+        font-size: 1.8rem;
+      }
+
+      header h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
 </head>
 <body>
-<header>
-<h1><i class="fas fa-toolbox"></i> Bộ Công Cụ Của Tôi</h1>
-<p>Chọn ứng dụng bên dưới để bắt đầu</p>
-</header>
-<div class="grid">
-<a href="Dashboard.html" class="card"><i class="fas fa-chart-line"></i><span>Dashboard</span></a>
-<a href="tinh_van_han.html" class="card"><i class="fas fa-calendar-alt"></i><span>Tính Ngày Vận Hạn</span></a>
-<a href="Dieu_Khien_AI.html" class="card"><i class="fas fa-robot"></i><span>Điều khiển AI</span></a>
-<a href="Phan_Loai_AI.html" class="card"><i class="fas fa-layer-group"></i><span>Phân loại AI</span></a>
-<a href="SO_TAY_PHIM_TAT.html" class="card"><i class="fas fa-keyboard"></i><span>Sổ tay phím tắt</span></a>
-<a href="convertData.html" class="card"><i class="fas fa-exchange-alt"></i><span>Convert Data</span></a>
-<a href="tu_lanh.html" class="card"><i class="fas fa-snowflake"></i><span>Tủ lạnh</span></a>
-</div>
+
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-toolbox"></i> Bộ Công Cụ Của Tôi</h1>
+      <p>Chọn ứng dụng bên dưới để bắt đầu</p>
+    </header>
+
+    <main class="grid">
+      <a href="Dashboard.html" class="card">
+        <i class="fas fa-chart-line"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="tinh_van_han.html" class="card">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Tính Ngày Vận Hạn</span>
+      </a>
+      <a href="Dieu_Khien_AI.html" class="card">
+        <i class="fas fa-robot"></i>
+        <span>Điều Khển AI</span>
+      </a>
+      <a href="Phan_Loai_AI.html" class="card">
+        <i class="fas fa-layer-group"></i>
+        <span>Phân Loại AI</span>
+      </a>
+      <a href="SO_TAY_PHIM_TAT.html" class="card">
+        <i class="fas fa-keyboard"></i>
+        <span>Sổ Tay Phím Tắt</span>
+      </a>
+      <a href="convertData.html" class="card">
+        <i class="fas fa-exchange-alt"></i>
+        <span>Convert Data</span>
+      </a>
+      <a href="tu_lanh.html" class="card">
+        <i class="fas fa-snowflake"></i>
+        <span>Tủ Lạnh</span>
+      </a>
+    </main>
+  </div>
+
 </body>
 </html>
